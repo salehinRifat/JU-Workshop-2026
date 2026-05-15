@@ -66,7 +66,7 @@ function moveTree() {
       if (score > 200) {
         const randomDistance = Math.floor(Math.random() * 400) + 600;
         treePosition = randomDistance
-        
+
         const randomHeight = Math.floor(Math.random() * 20) + 50;
         tree.style.height = randomHeight + "px";
         tree.style.width = 48 * (randomHeight / 100) + "px";
@@ -235,6 +235,7 @@ function updateScoreDisplay() {
 }
 
 function restartGame() {
+  location.reload()
   // Remove gameOverText
   const gameOverText = document.getElementById("gameOverMessage");
   if (gameOverText) {
