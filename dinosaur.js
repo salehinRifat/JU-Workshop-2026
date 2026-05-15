@@ -1,5 +1,6 @@
 let dino = document.getElementById("dino");
-let tree = document.getElementById("tree");
+let tree = document.getElementById("tree")
+let life = document.getElementById("life");
 let game = document.getElementById("game");
 let restartBtn = document.getElementById("restartBtn");
 
@@ -16,6 +17,9 @@ let score = 0;
 let scoreIntervalId = null;
 let treePosition = 600;
 let treeIntervalId = null;
+let lifePosition = null;
+let lifeIntervalId  = null;
+let lifeCount = 1;
 
 restartBtn.style.display = "none";
 
@@ -55,6 +59,33 @@ function moveTree() {
   treeIntervalId = setInterval(() => {
     if (gameOver) return;
 
+    lifePosition -= runSpeed;
+
+    // When the tree is out of the screen
+    // reset the tree position to the right again
+    if (lifePosition < -40) {
+      lifePosition = 650;
+
+      // Set random tree height in between 50px-70px after 200 score
+      if (score > 200) {
+        const randomHeight = Math.floor(Math.random() * 50) + 70;
+        life.style.height = randomHeight + "px";
+        life.style.width = 48 * (randomHeight / 100) + "px";
+      }
+      else {
+        life.style.height = "50px";
+        life.style.width = "24px";
+      }
+    }
+    life.style.left = lifePosition + "px";
+    life.style.bottom = "50px"
+  }, 20);
+}
+
+function moveLife() {
+  lifeIntervalId = setInterval(() => {
+    if (gameOver) return;
+
     treePosition -= runSpeed;
 
     // When the tree is out of the screen
@@ -74,8 +105,10 @@ function moveTree() {
       }
     }
     tree.style.left = treePosition + "px";
+
   }, 20);
 }
+
 
 function stopTreeMovement() {
   if (treeIntervalId !== null) {
@@ -84,6 +117,7 @@ function stopTreeMovement() {
 }
 
 moveTree();
+moveLife();
 
 // Toggle dino run frames
 function startRunAnimation() {
@@ -157,6 +191,41 @@ function checkCollision() {
     }
   }, 20);
 }
+
+function checkCollision2() {
+  setInterval(() => {
+    if (gameOver) return;
+
+    const dinoRect = dino.getBoundingClientRect();
+    const treeRect = life.getBoundingClientRect();
+    const gameRect = game.getBoundingClientRect();
+
+    // Convert to game coordinates
+    const dinoLeft = dinoRect.left - gameRect.left;
+    const dinoRight = dinoRect.right - gameRect.left;
+    const dinoTop = dinoRect.top - gameRect.top;
+    const dinoBottom = dinoRect.bottom - gameRect.top;
+
+    const treeLeft = treeRect.left - gameRect.left;
+    const treeRight = treeRect.right - gameRect.left;
+    const treeTop = treeRect.top - gameRect.top;
+    const treeBottom = treeRect.bottom - gameRect.top;
+
+    // Check if dino and tree overlap
+    if (
+      treeRight - dinoLeft > 5 &&
+      dinoRight - treeLeft > 5 &&
+      treeBottom - dinoTop > 5 &&
+      dinoBottom - treeTop > 5
+    ) {
+      lifeCount +=1;
+      restartBtn.style.display = "inline";
+    }
+  }, 20);
+}
+
+
+
 
 function showTextInsideGameElement({
   id,
@@ -257,4 +326,5 @@ function restartGame() {
 restartBtn.addEventListener("click", restartGame);
 
 checkCollision();
+checkCollision2();
 startScore();
