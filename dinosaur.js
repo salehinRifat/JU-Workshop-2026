@@ -115,9 +115,15 @@ startRunAnimation();
 
 // Scroll ground background continuously based on runSpeed
 function scrollGround() {
+
+document.addEventListener("keydown", function (event) {
+  if ((event.code === "ArrowDown") && !gameOver) {
+    dino.classList.add('duck1')
+  }
+});
+
   setInterval(() => {
     if (gameOver) return;
-
     groundOffset -= runSpeed;
     game.style.backgroundPosition = groundOffset + "px bottom";
   }, 20);
@@ -204,6 +210,9 @@ function startScore() {
     if (gameOver) return;
 
     score += 1;
+    if (score % 100 === 0) {
+      runSpeed += 1;
+    }
     updateScoreDisplay();
   }, 100); // 0.1 seconds = 100ms
 }
@@ -233,6 +242,7 @@ function updateScoreDisplay() {
 
 function restartGame() {
   // Remove gameOverText
+  location.reload()
   const gameOverText = document.getElementById("gameOverMessage");
   if (gameOverText) {
     gameOverText.remove();
