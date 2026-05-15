@@ -64,6 +64,9 @@ function moveTree() {
 
       // Set random tree height in between 50px-70px after 200 score
       if (score > 200) {
+        const randomDistance = Math.floor(Math.random() * 400) + 600;
+        treePosition = randomDistance
+        
         const randomHeight = Math.floor(Math.random() * 20) + 50;
         tree.style.height = randomHeight + "px";
         tree.style.width = 48 * (randomHeight / 100) + "px";
@@ -236,7 +239,9 @@ function restartGame() {
   const gameOverText = document.getElementById("gameOverMessage");
   if (gameOverText) {
     gameOverText.remove();
+
   }
+
 
   // Show 'Restart button pressed' text if it is not there
   const previousRestartText = document.getElementById("restartMessage");
@@ -251,6 +256,7 @@ function restartGame() {
       transform: "translate(-50%, -50%)",
     });
   }
+
 }
 
 // Add restart button event listener
