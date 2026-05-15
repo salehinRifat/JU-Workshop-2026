@@ -95,3 +95,14 @@ body {
     font-size: 12px;
     z-index: 1001;
   }
+.life{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.life img{
+  margin-top: 10px;
+  width: 20px;
+  height: 20px;
+}
